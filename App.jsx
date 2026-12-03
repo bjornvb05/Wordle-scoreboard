@@ -38,8 +38,8 @@ function formatPrevious(period, range) {
   const last = new Date(range.end); last.setDate(last.getDate() - 1);
   return `${short(range.begin)} – ${short(last)} ${last.getFullYear()}`;
 }
-function WinnersCard({ scores, period, now }) {
-  const range = useMemo(() => previousRange(period, now), [period, now]);
+function WinnersCard({ scores, period, today }) {
+  const range = useMemo(() => previousRange(period, new Date(`${today}T12:00:00`)), [period, today]);
   const ranking = useMemo(() => rankScores(scores.filter(s => s.date >= range.from && s.date < range.to)), [scores, range.from, range.to]);
   const winners = ranking.length ? ranking.filter(p => p.solved === ranking[0].solved && p.avg === ranking[0].avg) : [];
   return <section className="winners-card">
@@ -92,8 +92,8 @@ export default function App() {
     <nav>{[['day','Daily'],['week','Weekly'],['month','Monthly']].map(([v,l]) => <button className={period === v ? 'on' : ''} onClick={() => setPeriod(v)} key={v}>{l}</button>)}</nav>
     <section className="board"><h2>{title}</h2><p className="date"><CalendarDays size={15}/>{periodLabel}</p>{!board.length ? <div className="empty"><Trophy/>No scores yet</div> : board.map((p,i) => <div className="row" key={p.name.toLowerCase()}><b>{i+1}</b><span><strong>{p.name}</strong><small>{p.solved} solved · {p.played} played</small></span><em>{p.avg === 99 ? 'X/6' : p.avg.toFixed(1)}</em></div>)}</section>
     <div className="hall-title"><Trophy size={20}/><h2>Hall of Fame</h2></div>
-    <WinnersCard scores={scores} period="week" now={today}/>
-    <WinnersCard scores={scores} period="month" now={today}/>
+    <WinnersCard scores={scores} period="week" today={today}/>
+    <WinnersCard scores={scores} period="month" today={today}/>
     {err && <p className="error-message">{err}</p>}
   </main>
   <button className="add" onClick={() => setOpen(true)}><Plus/>Enter score</button>
