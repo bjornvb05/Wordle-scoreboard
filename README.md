@@ -2,16 +2,16 @@
 
 Shared React/Vite Wordle scoreboard backed by Supabase.
 
+## What's new
+- Hall of Fame shows last week's and last month's winners with trophies.
+- The same ranking rules as the live leaderboard are used: most solved, then lowest average guesses. Exact ties share the trophy.
+- Monday to Sunday weeks, previous full calendar month.
+- Reads existing Supabase scores; no database schema changes.
+
+## Deploy
+Replace the matching files in your existing GitHub repository with these files, keeping the same structure. Vercel will redeploy automatically. Do not delete or replace your Supabase database.
+
 ## Local test
-1. Install Node.js 20 or newer.
-2. Run `npm install`.
-3. Run `npm run dev`.
+Node.js 20+, then `npm install` and `npm run dev`.
 
-## Deploy with GitHub and Vercel
-1. Create a new GitHub repository.
-2. Upload all files from this folder, preserving the folder structure.
-3. In Vercel, choose Add New > Project and import the repository.
-4. Vercel should detect Vite automatically. Click Deploy.
-5. Open the public Vercel URL and submit a test score.
-
-The Supabase publishable key is intentionally usable in a browser. Database security depends on the Row Level Security policies already configured in Supabase. Never add a Supabase secret/service-role key to this project.
+The Supabase publishable key is intended for browser use; never commit a secret/service-role key. Database security depends on your Supabase Row Level Security policies.
